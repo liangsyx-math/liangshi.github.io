@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Name · Mathematics</title>
+    <style>
+        /* ========== 基础设置 ========== */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.65;
+            color: #2c3e50;
+            background: #fafbfc;
+            padding: 0 20px;
+        }
+        a { color: #2c3e50; text-decoration: none; border-bottom: 1px solid #bdc3c7; }
+        a:hover { border-bottom-color: #2c3e50; }
+        h1, h2, h3 { font-weight: 600; color: #1a1a1a; }
+
+        /* 整体容器 */
+        .container {
+            max-width: 880px;
+            margin: 60px auto;
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+        }
+
+        /* 左侧个人信息栏 */
+        .sidebar {
+            flex: 0 0 240px;
+            background: #ffffff;
+            padding: 30px 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+        }
+        .sidebar .profile-pic {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: block;
+        }
+        .sidebar h2 {
+            font-size: 1.4em;
+            margin-bottom: 0.3em;
+            border-bottom: none;
+        }
+        .sidebar .affiliation {
+            font-size: 0.9em;
+            color: #555;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        .sidebar .contact-item {
+            font-size: 0.9em;
+            margin-bottom: 6px;
+            color: #444;
+        }
+        .sidebar .contact-item a {
+            border-bottom: none;
+            color: #2c3e50;
+        }
+
+        /* 右侧主体区域 */
+        .main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        /* 通用板块卡片 */
+        .section {
+            background: #ffffff;
+            padding: 28px 32px;
+            margin-bottom: 24px;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+        }
+        .section h2 {
+            font-size: 1.3em;
+            margin-bottom: 0.8em;
+            padding-bottom: 0.3em;
+            border-bottom: 2px solid #ecf0f1;
+        }
+
+        /* 论文列表 - 每篇一个小卡片 */
+        .pub-item {
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+            transition: transform 0.1s ease;
+        }
+        .pub-item:last-child { border-bottom: none; }
+        .pub-item:hover { transform: translateX(4px); }
+        .pub-title {
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+        .pub-meta {
+            font-size: 0.9em;
+            color: #666;
+        }
+        .pub-links a {
+            font-size: 0.85em;
+            margin-right: 10px;
+            border-bottom: 1px dashed #bdc3c7;
+        }
+
+        /* 照片网格（Gallery） */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 12px;
+            margin-top: 10px;
+        }
+        .gallery img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 6px;
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+        .gallery img:hover { transform: scale(1.03); }
+
+        /* 响应式：手机端变成单列 */
+        @media (max-width: 700px) {
+            .container {
+                flex-direction: column;
+            }
+            .sidebar {
+                flex: none;
+                width: 100%;
+                text-align: center;
+            }
+            .sidebar .profile-pic {
+                width: 160px;
+                margin: 0 auto 20px;
+            }
+        }
+    </style>
+    <!-- MathJax -->
+    <script>
+        MathJax = {
+            tex: { inlineMath: [['\\(','\\)']] },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- ========== 左侧边栏 ========== -->
+    <aside class="sidebar">
+        <!-- 替换成你自己的照片文件名，支持 jpg/png/webp -->
+        <img src="photo.jpg" alt="Your Name" class="profile-pic">
+
+        <h2>Your Name</h2>
+        <div class="affiliation">
+            PhD Candidate<br>
+            Department of Mathematics<br>
+            University of Somewhere
+        </div>
+        <div class="contact-item">📧 name [at] uni.edu</div>
+        <div class="contact-item">🏢 Room 3.14</div>
+        <div class="contact-item">
+            <a href="cv.pdf">📄 Curriculum Vitae</a>
+        </div>
+        <div class="contact-item">
+            <a href="https://scholar.google.com/...">Google Scholar</a>
+        </div>
+    </aside>
+
+    <!-- ========== 右侧主体 ========== -->
+    <main class="main">
+
+        <!-- About -->
+        <div class="section">
+            <h2>About Me</h2>
+            <p>
+                I am a mathematician working in <em>algebraic geometry</em> and 
+                <em>number theory</em>. My research focuses on derived categories 
+                and their applications to \(p\)-adic Hodge theory.
+            </p>
+        </div>
+
+        <!-- Publications -->
+        <div class="section">
+            <h2>Publications</h2>
+
+            <div class="pub-item">
+                <div class="pub-title">On the motivic Galois group</div>
+                <div class="pub-meta">with A. Coauthor · <em>J. Pure Appl. Algebra</em>, 2025</div>
+                <div class="pub-links">
+                    <a href="https://arxiv.org/abs/2501.xxxxx">arXiv</a>
+                    <a href="#">Journal</a>
+                </div>
+            </div>
+
+            <div class="pub-item">
+                <div class="pub-title">Stability conditions on Calabi-Yau varieties</div>
+                <div class="pub-meta">Preprint, 2023</div>
+                <div class="pub-links">
+                    <a href="https://arxiv.org/abs/2306.xxxxx">arXiv</a>
+                </div>
+            </div>
+
+            <div class="pub-item">
+                <div class="pub-title">A short proof of ...</div>
+                <div class="pub-meta"><em>Math. Ann.</em>, 2022</div>
+                <div class="pub-links">
+                    <a href="#">PDF</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 照片展示区（如果你有会议照片、黑板照等） -->
+        <div class="section">
+            <h2>Photos</h2>
+            <div class="gallery">
+                <img src="photos/seminar1.jpg" alt="Seminar talk">
+                <img src="photos/workshop.jpg" alt="Workshop">
+                <img src="photos/blackboard.jpg" alt="Blackboard">
+                <!-- 可以继续添加，自动换行 -->
+            </div>
+            <p style="font-size:0.85em; color:#888; margin-top:10px;">
+                Some moments from conferences and seminars.
+            </p>
+        </div>
+
+        <!-- Teaching -->
+        <div class="section">
+            <h2>Teaching</h2>
+            <ul style="padding-left: 20px;">
+                <li><strong>Spring 2026:</strong> Linear Algebra (Instructor)</li>
+                <li><strong>Fall 2025:</strong> Calculus II (TA)</li>
+            </ul>
+        </div>
+
+        <p style="text-align:center; color:#999; font-size:0.9em; margin-top: 30px;">
+            Last updated: July 2026
+        </p>
+    </main>
+</div>
+
+</body>
+</html>
